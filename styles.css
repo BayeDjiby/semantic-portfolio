@@ -1,24 +1,52 @@
 /* ==========================================================================
-   1. CSS CUSTOM PROPERTIES (VARIABLES - COOLORS PALETTE)
+   1. CUSTOM PROPERTIES (default theme: dark)
    ========================================================================== */
 :root {
   --bg-primary: #18020c;      /* Coffee Bean */
-  --bg-card: #28101a;         /* Card Container */
-  --bg-article: #381826;      /* Sub-card Container */
+  --bg-card: #28101a;
+  --bg-article: #381826;
   --text-primary: #f9ebe0;    /* Linen */
-  --text-muted: #d6c3b5;      /* Soft Muted Linen */
+  --text-muted: #d6c3b5;
   --accent-primary: #b27c66;  /* Cinnamon Wood */
-  --accent-secondary: #caa8f
-  5;/* Mauve */
+  --accent-secondary: #caa8f5;/* Mauve */
   --accent-highlight: #6247aa;/* Deep Lilac */
-  --border-color: #4a2132;    /* Subtle Muted Border */
+  --border-color: #4a2132;
+
+  --btn-bg: #6247aa;
+  --btn-text: #f9ebe0;        /* 5.99:1 on --btn-bg */
+  --btn-hover-bg: #caa8f5;
+  --btn-hover-text: #18020c;  /* 9.91:1 on --btn-hover-bg */
+
+  --radius-lg: 12px;
+  --radius-md: 8px;
   --shadow-main: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 14px 30px -6px rgba(202, 168, 245, 0.25); /* NEW: hover glow */
-  --transition: 0.25s ease;   /* NEW: shared animation timing */
+  --shadow-glow: 0 14px 30px -6px rgba(202, 168, 245, 0.25);
+  --transition: 0.25s ease;
+}
+
+/* Light theme, toggled by adding .light-mode to <body> */
+body.light-mode {
+  --bg-primary: #f7f1ec;
+  --bg-card: #ffffff;
+  --bg-article: #f3ebe4;
+  --text-primary: #2a1a22;
+  --text-muted: #4f3c45;
+  --accent-primary: #8a5440;
+  --accent-secondary: #6247aa;
+  --accent-highlight: #6247aa;
+  --border-color: #dccbc0;
+
+  --btn-bg: #6247aa;
+  --btn-text: #ffffff;
+  --btn-hover-bg: #2a1a22;
+  --btn-hover-text: #f7f1ec;
+
+  --shadow-main: 0 8px 20px -8px rgba(42, 26, 34, 0.25);
+  --shadow-glow: 0 12px 26px -8px rgba(98, 71, 170, 0.3);
 }
 
 /* ==========================================================================
-   2. GLOBAL & BASE STYLES
+   2. BASE
    ========================================================================== */
 * {
   box-sizing: border-box;
@@ -31,10 +59,11 @@ body {
   line-height: 1.6;
   margin: 0;
   padding: 0 20px 40px;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 /* ==========================================================================
-   3. TYPOGRAPHY & HEADINGS
+   3. TYPOGRAPHY
    ========================================================================== */
 h1, h2, h3, h4 {
   font-family: 'Montserrat', sans-serif;
@@ -48,6 +77,7 @@ h1 {
   color: var(--accent-secondary);
 }
 
+/* Underline on a heading is a rule, not a box, so a single border is fine here */
 h2 {
   font-size: 1.6rem;
   border-bottom: 2px solid var(--accent-primary);
@@ -71,16 +101,20 @@ strong {
 }
 
 /* ==========================================================================
-   4. NAVIGATION & HEADER LANDMARK
+   4. SITE HEADER & NAVIGATION
+   Full-width bar with square corners, so the single bottom border is fine.
    ========================================================================== */
-/* FIXED: "header" alone also styled the hero and project <header>s */
 body > header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
   background-color: var(--bg-card);
   border-bottom: 2px solid var(--accent-primary);
+  margin: 0 -20px 40px;
   padding: 20px;
-  margin-bottom: 40px;
   box-shadow: var(--shadow-main);
-  border-radius: 0 0 12px 12px;
 }
 
 #brand-logo a {
@@ -92,41 +126,57 @@ body > header {
 }
 
 nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   list-style: none;
   padding: 0;
-  margin: 15px 0 0 0;
+  margin: 0;
 }
 
 nav li {
-  display: inline-block;
-  margin-right: 20px;
-}
-
-/* NEW: no trailing gap after the last nav item */
-nav li:last-child {
-  margin-right: 0;
+  margin: 0;
 }
 
 nav a {
+  display: inline-block;
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 500;
   padding: 6px 12px;
   border-radius: 6px;
-  transition: background-color var(--transition); /* NEW */
+  transition: background-color var(--transition), color var(--transition);
 }
 
 nav a:hover {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+#theme-toggle {
+  font: 600 0.9rem 'Inter', system-ui, sans-serif;
+  background-color: transparent;
   color: var(--text-primary);
-  background-color: var(--accent-highlight);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+#theme-toggle:hover {
+  background-color: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
 }
 
 /* ==========================================================================
-   5. LAYOUT CONTAINERS & SECTIONS
+   5. SECTIONS
+   Rounded boxes use a full 1px border on all sides (no single-side borders).
    ========================================================================== */
 main {
   max-width: 1200px;
-  width: 100%;
   margin: 0 auto;
 }
 
@@ -134,15 +184,13 @@ section {
   background-color: var(--bg-card);
   padding: 30px;
   margin-bottom: 35px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-main);
 }
 
-/* NEW: make the hero stand out from the other sections */
 #hero {
-  border-top: 4px solid var(--accent-secondary);
-  padding: 50px 30px; 
+  padding: 50px 30px;
 }
 
 #hero header p {
@@ -150,22 +198,21 @@ section {
   color: var(--text-primary);
 }
 
-/* NEW: hero links become pill buttons */
 #hero a {
   display: inline-block;
-  background-color: var(--accent-highlight);
-  color: var(--text-primary);
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
   text-decoration: none;
   font-weight: 600;
   padding: 10px 20px;
-  margin: 4px;
+  margin: 4px 8px 4px 0;
   border-radius: 999px;
-  transition: transform var(--transition), background-color var(--transition);
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
 }
 
 #hero a:hover {
-  background-color: var(--accent-secondary);
-  color: var(--bg-primary);
+  background-color: var(--btn-hover-bg);
+  color: var(--btn-hover-text);
   transform: translateY(-2px);
 }
 
@@ -176,23 +223,20 @@ article {
   background-color: var(--bg-article);
   padding: 20px;
   margin-top: 20px;
-  border-radius: 8px;
-  border-left: 4px solid var(--accent-highlight);
-  transition: transform var(--transition), box-shadow var(--transition); /* NEW */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
-/* NEW: project cards lift on hover */
 #projects article:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-glow);
 }
 
-/* NEW: links on article backgrounds use mauve for stronger contrast */
 article a {
   color: var(--accent-secondary);
 }
 
-/* NEW: category line becomes a pill tag */
 #projects header small {
   display: inline-block;
   background-color: var(--bg-primary);
@@ -211,12 +255,11 @@ figure {
 img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 2px solid var(--accent-primary);
   box-shadow: var(--shadow-main);
 }
 
-/* NEW: tilted headshot (orientation change), straightens on hover */
 #about img {
   transform: rotate(-3deg);
   transition: transform var(--transition);
@@ -245,7 +288,6 @@ li {
   color: var(--text-muted);
 }
 
-/* NEW: purple bullets */
 li::marker {
   color: var(--accent-secondary);
 }
@@ -253,15 +295,15 @@ li::marker {
 a {
   color: var(--accent-primary);
   text-decoration: underline;
-  text-underline-offset: 3px; /* NEW */
+  text-underline-offset: 3px;
 }
 
 a:hover {
   color: var(--accent-secondary);
 }
 
-/* NEW: visible keyboard focus everywhere */
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--accent-secondary);
   outline-offset: 3px;
   border-radius: 4px;
@@ -271,13 +313,13 @@ address {
   font-style: normal;
   background-color: var(--bg-article);
   padding: 15px;
-  border-radius: 8px;
-  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
   margin-bottom: 20px;
 }
 
 /* ==========================================================================
-   8. FOOTER LANDMARK
+   8. FOOTER
    ========================================================================== */
 footer {
   text-align: center;
@@ -292,45 +334,7 @@ footer a {
 }
 
 /* ==========================================================================
-   9. ACCESSIBILITY: REDUCED MOTION (NEW)
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-
-  #about img,
-  #about img:hover,
-  #projects article:hover {
-    transform: none;
-  }
-}/* ==========================================================================
-   10. 1D LAYOUTS: FLEXBOX (HEADER & NAVIGATION)
-   ========================================================================== */
-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  text-align: center;
-}
-
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-nav li {
-  margin: 0;
-}
-
-/* ==========================================================================
-   11. 2D LAYOUTS: CSS GRID (PROJECTS SHOWCASE)
+   9. PROJECTS GRID (mobile first: one column)
    ========================================================================== */
 #projects {
   display: grid;
@@ -341,24 +345,27 @@ nav li {
 #projects article {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+  margin-top: 0;
+}
+
+#projects article > p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
 }
 
 /* ==========================================================================
-   12. MOBILE-FIRST RESPONSIVE BREAKPOINTS
+   10. BREAKPOINTS
    ========================================================================== */
 
-/* BREAKPOINT 1: Mobile Large / Small Tablet (min-width: 480px) */
+/* 480px: large phones */
 @media (min-width: 480px) {
   body {
     padding: 0 30px 40px;
   }
 
-  header {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
+  body > header {
+    margin: 0 -30px 40px;
+    padding: 20px 30px;
   }
 
   nav ul {
@@ -366,16 +373,27 @@ nav li {
   }
 }
 
-/* BREAKPOINT 2: Tablet / Small Desktop (min-width: 768px) */
+/* 768px: tablets */
 @media (min-width: 768px) {
+  body > header {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  #brand-logo {
+    margin-right: auto;
+  }
+
   #projects {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
   }
 
-  #projects > h2, 
+  #projects > h2,
   #projects > p {
     grid-column: 1 / -1;
+    margin-bottom: 0;
   }
 
   h1 {
@@ -387,40 +405,48 @@ nav li {
   }
 }
 
-/* BREAKPOINT 3: Large Desktop (min-width: 1024px) */
+/* 1024px: desktop */
 @media (min-width: 1024px) {
-  main {
-    max-width: 1200px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 35px;
-  }
-
-  section {
-    width: 100%;
-  }
-
   #hero {
+    padding: 70px 60px;
+  }
+
+  #hero > * {
+    max-width: 760px;
+  }
+
+  #about {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    gap: 30px;
+    grid-template-columns: 300px 1fr 1fr;
+    column-gap: 30px;
+    align-items: start;
+  }
+
+  #about > h2 {
+    grid-column: 1 / -1;
+  }
+
+  #about figure {
+    margin: 0;
+  }
+
+  #about article {
+    margin-top: 0;
   }
 }
-/* Dark Mode Inverse Palette */
-body.dark-mode {
-  background-color: #121212 !important;
-  color: #f0f0f0 !important;
-}
 
-body.dark-mode a {
-  color: #bb86fc !important;
-}
+/* ==========================================================================
+   11. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 
-body.dark-mode header,
-body.dark-mode footer,
-body.dark-mode section {
-  background-color: inherit;
+  #about img,
+  #about img:hover,
+  #projects article:hover,
+  #hero a:hover {
+    transform: none;
+  }
 }
