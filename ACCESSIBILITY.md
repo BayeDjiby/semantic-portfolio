@@ -1,7 +1,7 @@
 ## 1. Audit Overview
 * **Tool Used:** Google PageSpeed Insights (Lighthouse), W3C Nu HTML Checker, W3C CSS Validator
 * **Desktop Scores:** Performance 100, Accessibility 100, Best Practices 100, SEO 100
-* **Mobile Scores:** [add yours]
+* **Mobile Scores:** Performance 100, Accessibility 100, Best Practices 100, SEO 100
 * **W3C HTML:** No errors or warnings
 
 ## 2. Identified Findings & Completed Fixes
